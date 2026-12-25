@@ -24,21 +24,20 @@ For example withdrawal credentials `0x010000000000000000000000b9d7934878b5fb9610
 [as defined in the spec]: https://github.com/ethereum/annotated-spec/blob/master/phase0/beacon-chain.md#depositmessage
 [explorer]: https://etherscan.io/address/0xb9d7934878b5fb9610b3fe8a5e441e8fad7e293f
 
-### Using staking-deposit-cli
+### Using ethstaker-deposit-cli
 
-Use the latest release of [`staking-deposit-cli`].
+Use the latest release of [`ethstaker-deposit-cli`] (the maintained successor to the archived `ethereum/staking-deposit-cli`, which does not support Hoodi).
 
 Example command usage:
 
 ```sh
-./deposit new-mnemonic --folder . --num_validators 123 --mnemonic_language english --chain mainnet --eth1_withdrawal_address 0x123
+./deposit new-mnemonic --folder . --num_validators 123 --mnemonic_language english --chain mainnet --regular_withdrawal --eth1_withdrawal_address 0x123
 ```
 
-Here, `chain` is one of the available chain names (run the command with the `--help` flag
-to see the possible values: `./deposit new-mnemonic --help`) and `eth1_withdrawal_address` is the withdrawal address from the protocol documentation.
+Here, `chain` is one of the available chain names such as `mainnet` or `hoodi` (run `./deposit new-mnemonic --help` to see all options), `--regular_withdrawal` ensures `0x01` withdrawal credentials instead of the default `0x02` compounding credentials, and `eth1_withdrawal_address` is the withdrawal address from the protocol documentation.
 
 As a result of running this, the `validator_keys` directory will be created in the current working
-directory. It will contain a deposit data file named `deposit-data-*.json` and a number of private key
+directory. It will contain a deposit data file named `deposit_data-*.json` and a number of private key
 stores named `keystore-*.json`, the latter encrypted with the password you were asked for when running
 the command.
 
@@ -49,7 +48,7 @@ fields except `pubkey` and `signature` from the array items.
 Never share the generated mnemonic and your private keys with anyone, including the protocol members
 and DAO holders.
 
-[`staking-deposit-cli`]: https://github.com/ethereum/staking-deposit-cli/releases
+[`ethstaker-deposit-cli`]: https://github.com/eth-educators/ethstaker-deposit-cli/releases
 
 ## Validating the keys
 
@@ -105,6 +104,8 @@ Etherscan pages for the Mainnet contracts:
 - [`Lido`](https://etherscan.io/address/0xae7ab96520de3a18e5e111b5eaab095312d7fe84#readProxyContract)
 - [`NodeOperatorsRegistry`](https://etherscan.io/address/0x55032650b14df07b85bf18a3a3ec8e0af2e028d5#readProxyContract)
 
+Additional Ethereum block explorers for Mainnet and Hoodi can also be found in community directories such as [Chain.Love Ethereum Explorers](https://eth.chain.love/toolbox/explorers) (listings do not guarantee availability).
+
 [`getoperators()` function]: https://github.com/lidofinance/lido-dao/blob/971ac8f/contracts/0.4.24/Lido.sol#L361
 [`nodeoperatorsregistry.getnodeoperator`]: https://github.com/lidofinance/lido-dao/blob/971ac8f/contracts/0.4.24/nos/NodeOperatorsRegistry.sol#L335
 
@@ -114,8 +115,8 @@ Lido provides UIs for key submission: [Mainnet web interface for submitting the 
 
 ![Submitter](/img/node-operators-manual/submitter.png)
 
-If you’ve used the `staking-deposit-cli`, you can paste the content of the generated
-`deposit-data-*.json` file as-is.
+If you’ve used `ethstaker-deposit-cli` (or the legacy `staking-deposit-cli`), you can paste the content of the generated
+`deposit_data-*.json` file as-is.
 
 Else, prepare a JSON data of the following structure and paste it to the textarea that will appear in the center of the screen:
 
